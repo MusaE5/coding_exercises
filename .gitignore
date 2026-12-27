@@ -1,6 +1,11 @@
+# ignore everything, then allow folders and any file with an extension
 *
 !*/
-!*.cpp
-!*.h
-!*.md
-!.gitignore
+!*.*
+
+# files with no extension that you do want
+!Makefile
+
+# compiled files that have an extension
+*.out
+*.o
