@@ -1,32 +1,3 @@
-/*
-module ANDgate(
-    input a, b,
-    output y
-);
-
-    assign y = a & b;
-endmodule
-
-module top_module(
-    input x, z,
-    output result
-);
-
-    ANDgate gate1   (
-        .a(x)
-        .b(z)
-        .y(result)
-    );
-
-    moduleName instanceName (
-    .portName(signalName)
-    );
-
-//connect signal x to port a, signal z to port b
-
-endmodule
-*/
-
 module fullAdder(
     input a, b, cin,
     output cout, sum
