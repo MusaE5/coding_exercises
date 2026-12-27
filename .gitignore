@@ -9,3 +9,14 @@
 # compiled files that have an extension
 *.out
 *.o
+
+# Local reference documents and editor settings at the repository root
+/docs/
+/.vscode/
+
+# Windows and simulation outputs from the exercises
+/*.exe
+/ANaceri26/**/*.exe
+/ANaceri26/**/*.vvp
+/ANaceri26/**/*.vcd
+/ANaceri26/**/*.fst
