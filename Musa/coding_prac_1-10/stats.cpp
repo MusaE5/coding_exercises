@@ -30,3 +30,65 @@
 // YOUR ANSWERS:
 
 // ---- YOUR CODE ----
+#include "stats.h"
+#include <cstdint>
+#include <algorithm>
+#include <iostream>
+#include <cassert>
+ //g_total, g_count, g_min and g_max.  g_total's type by working out the largest total for a million readings.
+ static std::int64_t g_total{};
+ static std::size_t g_count{};
+
+ static int g_min{};
+ static int g_max{};
+
+ static void reportRejected(int reading){
+    static std::int64_t rejections{};
+    ++rejections;
+    if(Stats::reportRejections){
+        std::cout<<"rejected #"<<rejections<<": "<<Stats::toDegrees(reading)<<" degrees\n";
+    }
+}
+namespace Stats{
+    bool reportRejections{true}; // global variables have extern linkage by default, unless static
+    bool add(int reading){
+        if(reading>maxReading || reading<minReading){
+            reportRejected(reading);
+            return false;
+        }
+        else{
+            g_total += reading;
+            if(g_count == 0){
+                g_min = reading;
+                g_max = reading;
+            }
+            else{
+            g_min = std::min(g_min, reading);
+            g_max = std::max(g_max, reading);
+            }
+            g_count++;
+            return true;
+
+        }
+       
+    }
+    int min(){
+        assert(g_count != 0 && "No readings yet");
+        return g_min;
+    }
+    int max(){
+        assert(g_count != 0 && "No readings yet");
+        return g_max;
+    }
+    double average(){
+        assert(g_count != 0 && "No readings yet");
+        return static_cast<double>(g_total) / (g_count);
+    }
+    std::size_t count(){
+        return g_count;
+    }
+    void reset(){
+        g_count = 0;
+        g_total = 0;
+    }
+}

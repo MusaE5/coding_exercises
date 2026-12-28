@@ -37,3 +37,23 @@
 //        reset()        forgets all readings
 
 // ---- YOUR CODE ----
+#ifndef STATS_H
+#define STATS_H
+#include<cstddef>
+namespace Stats{
+   
+
+    inline constexpr int minReading = -50000;
+    inline constexpr int maxReading = 50000;
+    inline double toDegrees(int reading){
+        return (static_cast<double>(reading) / 1000);
+    }
+    extern bool reportRejections;       // extern and inline both give one variable shared across files.
+    bool add(int reading);              // inline constexpr also lets every file see the value, so it can be used in
+    std::size_t count();                // constant expressions and constant propagation.
+    int min();
+    int max();
+    double average();
+    void reset();
+}
+#endif
