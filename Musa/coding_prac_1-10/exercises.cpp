@@ -12,8 +12,8 @@
 
  #define PROBLEM_1
  #define PROBLEM_2
-// #define PROBLEM_3
-// #define PROBLEM_3_CONSOLE
+ #define PROBLEM_3
+ #define PROBLEM_3_CONSOLE
 
 #include <cassert>
 #include <cstddef>
@@ -537,6 +537,120 @@ void checkProblem2()
 // ---- YOUR CODE ----
 
 
+using Hash = std::uint32_t;
+constexpr Hash hashName(std::string_view name){
+    Hash hash {2166136261};
+    constexpr Hash multiply {16777619};
+    for(char c:name){
+        hash ^= static_cast<Hash>((static_cast<std::uint8_t>(c)));
+        hash *= multiply;
+    }
+    return hash;
+}
+
+// PART B
+//   In a namespace named Command, make constexpr Hash constants called
+//   set, add, reset and quit, each made by calling hashName. No typed-in numbers.
+//   Two names could have the same hash. Add your own static_assert that proves
+//   these four are all different.
+//
+
+namespace Command{
+    constexpr Hash set{hashName("set")};
+    constexpr Hash add{hashName("add")};
+    constexpr Hash reset{hashName("reset")};
+    constexpr Hash quit{hashName("quit")};
+}
+
+static_assert((Command::set != Command::add) && (Command::set != Command::reset) && (Command::set != Command::quit) && (Command::add != Command::reset) && (Command::add != Command::quit) && (Command::reset != Command::quit));
+// PART C
+//   runConsole()      Keeps a running total (starts at 0) and reads commands
+//                     from std::cin until quit or the end of input:
+//                         set N     total becomes N
+//                         add N     adds N to the total
+//                         reset     total becomes 0
+//                         quit      stops
+//                     N is an int, and N may be negative. After each successful
+//                     set, add or reset, print "total = ...".
+//                     Adding 2000000000 twice must give 4000000000.
+//
+//                     Bad input must never crash it, loop forever, or change the
+//                     total. Print one line per bad input and carry on:
+//                         unknown command       "bad command"
+//                         N isn't a valid int   "bad number"
+//                     "add 5xyz" is a bad number, and so is "add 99999999999".
+//                     Whatever is left of a bad line must not be read as the
+//                     next command.
+//
+//                     Useful: std::cin.fail, clear, ignore, peek, eof.
+//                     (learncpp 9.5)
+//
+//   To test it, uncomment PROBLEM_3_CONSOLE, compile, then run:
+//
+//     printf 'set 10\nadd -3\nadd abc\nadd 5xyz\nadd 99999999999\nfly 5\nreset\nadd 2000000000\nadd 2000000000\nquit\n' | ./exercises
+//
+//   Expected:
+//     total = 10
+//     total = 7
+//     bad number
+//     bad number
+//     bad number
+//     bad command
+//     total = 0
+//     total = 2000000000
+//     total = 4000000000
+//
+//   Then run it without "quit" at the end. It should still stop.
+
+void ignoreLine(){
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+}
+
+bool hasLeftover(){
+    return(!(std::cin.eof()) && (std::cin.peek() != '\n'));
+}
+void runConsole(){
+    std::int64_t total{0};
+    int input{};
+    std::string command{};
+    while(std::cin>>command){
+        Hash hash = hashName(command);
+        if(hash == Command::set){
+            if(!(std::cin>>input) || hasLeftover()){
+                std::cin.clear();
+                ignoreLine();
+                std::cout<<"bad number\n";
+            }
+            else{
+                total = input;
+                std::cout<<"total = "<<total<<'\n';
+            }
+            
+        }
+        else if(hash == Command::add){
+            if(!(std::cin>>input) || hasLeftover()){
+                std::cin.clear();
+                ignoreLine();
+                std::cout<<"bad number\n";
+            }
+            else{
+                total += input;
+                std::cout<<"total = "<<total<<'\n';
+            }
+        }
+        else if(hash == Command::reset){
+            total = 0;
+            std::cout<<"total = "<<total<<'\n';
+        }
+        else if(hash == Command::quit){
+            return;
+        }
+        else{
+            std::cout<<"bad command\n";
+            ignoreLine();
+        }
+    }
+}
 
 // ---- END ----
 
