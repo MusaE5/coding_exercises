@@ -1,0 +1,8 @@
+01 / A status byte in C
+A byte holds 8 bits. Bit 0 is the rightmost. Bit 7 indicates a valid reading.
+Bits 2..0 contain an unsigned value from 0 to 7. Ignore bits 6..3.
+Write reading() to return the value if valid and -1 otherwise.
+Example inputs in hexadecimal: 0x00 -> -1, 0x07 -> -1, 0x80 -> 0, 0xC5 -> 5.
+The return type is int. Why would a uint8_t return type be awkward here?
+After passing, write a separate function to count valid bytes in an array.
+Predict how many byte inspections you need for an array of length n.
